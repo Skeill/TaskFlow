@@ -1,0 +1,42 @@
+TaskFlow - technologies and project stack
+
+1) Core stack
+- Next.js 14 (App Router)
+- React 18
+- TypeScript 5 (strict mode)
+
+2) Frontend and UI
+- Tailwind CSS 3 (utility-first styles)
+- PostCSS (Tailwind pipeline)
+- Lucide React (icons)
+- driver.js (interactive onboarding tour)
+- @dnd-kit/core + @dnd-kit/sortable + @dnd-kit/utilities (drag-and-drop for columns/tasks)
+
+3) Data and API layer
+- GraphQL
+- graphql-yoga (GraphQL API in Next route: /api/graphql)
+- Apollo Client (@apollo/client) for queries/mutations and normalized cache
+
+4) Forms and validation
+- react-hook-form
+- zod
+- @hookform/resolvers
+
+5) Backend and database
+- Prisma ORM 5
+- @prisma/client
+- SQLite (datasource provider in prisma/schema.prisma)
+
+6) Domain model (Prisma)
+- Board
+- Column
+- Task
+
+7) Tooling and quality
+- ESLint + eslint-config-next
+- Next.js scripts: dev/build/start/lint
+
+8) Installed auxiliary libraries (currently not referenced in app code)
+- next-auth
+- @tanstack/react-query
+- zustand

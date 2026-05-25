@@ -1,101 +1,198 @@
-import Image from "next/image";
+'use client';
+
+import { CreateBoardModal } from '@/components/CreateBoardModal';
+import { gql, useMutation, useQuery } from '@apollo/client';
+import { DEMO_BOARD_COLUMNS, DEMO_BOARD_TITLE } from '@/lib/demoBoard';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+const GET_BOARDS = gql`
+  query GetBoards {
+    boards {
+      id
+      title
+    }
+  }
+`;
+
+const DELETE_BOARD = gql`
+  mutation DeleteBoard($id: ID!) {
+    deleteBoard(id: $id)
+  }
+`;
+
+const CREATE_BOARD = gql`
+  mutation CreateBoard($title: String!) {
+    createBoard(title: $title) {
+      id
+      title
+    }
+  }
+`;
+
+const CREATE_COLUMN = gql`
+  mutation CreateColumn($boardId: ID!, $title: String!) {
+    createColumn(boardId: $boardId, title: $title) {
+      id
+      title
+    }
+  }
+`;
+
+const CREATE_TASK = gql`
+  mutation CreateTask(
+    $columnId: ID!
+    $title: String!
+    $description: String
+    $dueDate: String
+    $tags: [String!]
+    $priority: String
+    $completed: Boolean
+  ) {
+    createTask(
+      columnId: $columnId
+      title: $title
+      description: $description
+      dueDate: $dueDate
+      tags: $tags
+      priority: $priority
+      completed: $completed
+    ) {
+      id
+    }
+  }
+`;
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+	const router = useRouter();
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [isFirstRunModalOpen, setIsFirstRunModalOpen] = useState(false);
+	const [isSeedingDemo, setIsSeedingDemo] = useState(false);
+	const { loading, error, data, refetch } = useQuery(GET_BOARDS);
+	const [deleteBoard] = useMutation(DELETE_BOARD);
+	const [createBoard] = useMutation(CREATE_BOARD);
+	const [createColumn] = useMutation(CREATE_COLUMN);
+	const [createTask] = useMutation(CREATE_TASK);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+	useEffect(() => {
+		if (!loading && data?.boards?.length === 0) {
+			setIsFirstRunModalOpen(true);
+		}
+	}, [loading, data]);
+
+	if (loading) return <div className="p-8">Loading...</div>;
+	if (error) return <div className="p-8 text-red-500">Error: {error.message}</div>;
+
+	const handleDelete = async (id: string) => {
+		if (confirm('Delete board permanently?')) {
+			await deleteBoard({ variables: { id } });
+			refetch();
+		}
+	};
+
+	const handleCreateEmptyBoard = () => {
+		setIsFirstRunModalOpen(false);
+		setIsModalOpen(true);
+	};
+
+	const handleCreateDemoBoard = async () => {
+		if (isSeedingDemo) return;
+		setIsSeedingDemo(true);
+		try {
+			const boardResult = await createBoard({
+				variables: { title: DEMO_BOARD_TITLE },
+			});
+			const boardId = boardResult.data?.createBoard?.id as string | undefined;
+			if (!boardId) throw new Error('Failed to create demo board');
+
+			for (const columnSeed of DEMO_BOARD_COLUMNS) {
+				const columnResult = await createColumn({
+					variables: { boardId, title: columnSeed.title },
+				});
+				const columnId = columnResult.data?.createColumn?.id as string | undefined;
+				if (!columnId) continue;
+
+				for (const taskSeed of columnSeed.tasks) {
+					await createTask({
+						variables: {
+							columnId,
+							title: taskSeed.title,
+							description: taskSeed.description,
+							dueDate: taskSeed.dueDate ?? null,
+							tags: taskSeed.tags,
+							priority: taskSeed.priority,
+							completed: taskSeed.completed,
+						},
+					});
+				}
+			}
+
+			window.dispatchEvent(new Event('boardCreated'));
+			await refetch();
+			setIsFirstRunModalOpen(false);
+			sessionStorage.setItem('tourAutostartBoardId', boardId);
+			router.push(`/board/${boardId}?tour=demo&autostart=1`);
+		} catch (seedError) {
+			console.error(seedError);
+			alert('Не удалось создать демо-доску. Попробуйте ещё раз.');
+		} finally {
+			setIsSeedingDemo(false);
+		}
+	};
+
+	return (
+		<div className="p-8">
+			<h1 className="text-3xl font-bold mb-6">My Boards</h1>
+			<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+				{data?.boards.map((board: any) => (
+					<div key={board.id} className="border rounded-lg p-4 shadow-sm relative group">
+						<Link href={`/board/${board.id}`} className="block">
+							<h2 className="text-xl font-semibold">{board.title}</h2>
+						</Link>
+						<button
+							onClick={() => handleDelete(board.id)}
+							className="absolute top-2 right-2 text-red-500 opacity-0 group-hover:opacity-100 transition"
+						>
+							✕
+						</button>
+					</div>
+				))}
+			</div>
+			<button
+				onClick={() => setIsModalOpen(true)}
+				className="mt-6 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+			>
+				Создать доску
+			</button>
+			<CreateBoardModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} onCreated={() => refetch()} />
+			{isFirstRunModalOpen && (
+				<div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+					<div className="w-full max-w-xl rounded-xl bg-white dark:bg-gray-800 p-6 shadow-xl">
+						<h2 className="text-xl font-bold mb-3">Добро пожаловать в TaskFlow</h2>
+						<p className="text-gray-700 dark:text-gray-200 mb-6">
+							У вас пока нет досок. Хотите создать пустой проект или посмотреть демо доску?
+						</p>
+						<div className="flex flex-col sm:flex-row gap-3 justify-end">
+							<button
+								type="button"
+								onClick={handleCreateEmptyBoard}
+								className="px-4 py-2 rounded border hover:bg-gray-100 dark:hover:bg-gray-700"
+							>
+								Создать новую доску
+							</button>
+							<button
+								type="button"
+								disabled={isSeedingDemo}
+								onClick={handleCreateDemoBoard}
+								className="px-4 py-2 rounded bg-blue-500 text-white hover:bg-blue-600 disabled:opacity-70"
+							>
+								{isSeedingDemo ? 'Создание демо...' : 'Посмотреть демо доску'}
+							</button>
+						</div>
+					</div>
+				</div>
+			)}
+		</div>
+	);
 }

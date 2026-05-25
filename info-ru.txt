@@ -1,0 +1,42 @@
+TaskFlow - технологии и стек проекта
+
+1) Базовый стек
+- Next.js 14 (App Router)
+- React 18
+- TypeScript 5 (strict mode)
+
+2) Фронтенд и UI
+- Tailwind CSS 3 (утилитарные стили)
+- PostCSS (пайплайн для Tailwind)
+- Lucide React (иконки)
+- driver.js (интерактивный обучающий тур)
+- @dnd-kit/core + @dnd-kit/sortable + @dnd-kit/utilities (drag-and-drop для колонок и задач)
+
+3) Слой данных и API
+- GraphQL
+- graphql-yoga (GraphQL API в роуте Next: /api/graphql)
+- Apollo Client (@apollo/client) для запросов/мутаций и нормализованного кэша
+
+4) Формы и валидация
+- react-hook-form
+- zod
+- @hookform/resolvers
+
+5) Бэкенд и база данных
+- Prisma ORM 5
+- @prisma/client
+- SQLite (provider источника данных в prisma/schema.prisma)
+
+6) Предметная модель (Prisma)
+- Board
+- Column
+- Task
+
+7) Инструменты и качество кода
+- ESLint + eslint-config-next
+- Скрипты Next.js: dev/build/start/lint
+
+8) Установленные дополнительные библиотеки (сейчас не используются в коде приложения)
+- next-auth
+- @tanstack/react-query
+- zustand

@@ -1,0 +1,344 @@
+{
+  "title": "Разработка игры",
+  "columns": [
+    {
+      "title": "Настройка Unity",
+      "order": 0,
+      "tasks": [
+        {
+          "title": "Выбрать движок (Unity/Unreal)",
+          "description": "Сравнить производительность на сцене с 1000 объектов, учесть лицензирование для коммерческой игры.",
+          "dueDate": "2026-04-10T00:00:00.000Z",
+          "tags": [
+            "#доки"
+          ],
+          "priority": "MEDIUM",
+          "completed": true,
+          "order": 0
+        },
+        {
+          "title": "Настроить Git + LFS",
+          "description": "Подключить к репозиторию .gitattributes для .psd, .fbx, .wav. Убедиться, что коллеги могут клонировать без ошибок.",
+          "dueDate": null,
+          "tags": [
+            "#DevOps"
+          ],
+          "priority": "HIGH",
+          "completed": true,
+          "order": 1
+        },
+        {
+          "title": "Создать базовую сцену с камерой и светом",
+          "description": "Directional light + скрипт орбитальной камеры. Настроить постобработку (Bloom, AO)",
+          "dueDate": null,
+          "tags": [
+            "#арт"
+          ],
+          "priority": "MEDIUM",
+          "completed": false,
+          "order": 2
+        },
+        {
+          "title": "Импортировать контроллер ввода (New Input System)",
+          "description": "Назначить клавиши: WASD – движение, Space – прыжок, Shift – рывок",
+          "dueDate": null,
+          "tags": [
+            "#код"
+          ],
+          "priority": "HIGH",
+          "completed": false,
+          "order": 3
+        },
+        {
+          "title": "Оптимизировать настройки качества для PC",
+          "description": "Уровни: Low, Medium, High. Отключить Shadow Cascades на Low",
+          "dueDate": null,
+          "tags": [
+            "#оптимизация #средний"
+          ],
+          "priority": "MEDIUM",
+          "completed": false,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "title": "Геймдизайн",
+      "order": 1,
+      "tasks": [
+        {
+          "title": "Написать GDD (дизайн-документ)",
+          "description": "Описать 5 механик: рывок, цепляние, замедление времени, двойной прыжок, парирование. Схема уровней",
+          "dueDate": null,
+          "tags": [
+            "#документация"
+          ],
+          "priority": "HIGH",
+          "completed": true,
+          "order": 0
+        },
+        {
+          "title": "Сбалансировать скорость бега и ускорение",
+          "description": "База 6 м/с, рывок 14 м/с (0.4 сек). Стамина тратится 20 единиц, восстановление 5/сек",
+          "dueDate": null,
+          "tags": [
+            "#баланс #механики"
+          ],
+          "priority": "MEDIUM",
+          "completed": false,
+          "order": 1
+        },
+        {
+          "title": "Нарисовать схему уровней (5 зон)",
+          "description": "Лес → Пещеры → Замок → Лава → Финал. Перечислить ключевые препятствия в каждой зоне",
+          "dueDate": null,
+          "tags": [
+            "#лвл-дизайн"
+          ],
+          "priority": "LOW",
+          "completed": true,
+          "order": 2
+        },
+        {
+          "title": "Прописать механику «прыжок + рывок в воздухе»",
+          "description": "Двойной прыжок запрещён, но рывок в воздухе даёт горизонтальное ускорение. Документ с формулами",
+          "dueDate": null,
+          "tags": [
+            "#механики"
+          ],
+          "priority": "MEDIUM",
+          "completed": false,
+          "order": 3
+        },
+        {
+          "title": "Создать таблицу параметров врагов",
+          "description": "4 типа: Гоблин (30 HP), Орк (80 HP), Маг (50 HP + щит), Босс (300 HP). Награда XP",
+          "dueDate": null,
+          "tags": [
+            "#враги",
+            "#прогрессия"
+          ],
+          "priority": "LOW",
+          "completed": false,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "title": "Создание контента",
+      "order": 2,
+      "tasks": [
+        {
+          "title": "Смоделировать главного героя (low-poly)",
+          "description": "3к полигонов, текстура 256x256. Риг под анимациив",
+          "dueDate": null,
+          "tags": [
+            "#арт",
+            "анимации"
+          ],
+          "priority": "HIGH",
+          "completed": false,
+          "order": 0
+        },
+        {
+          "title": "Нарисовать текстуры окружения",
+          "description": "Лес: деревья, трава, камни. Пещеры: сталактиты, грязь",
+          "dueDate": null,
+          "tags": [
+            "арт"
+          ],
+          "priority": "MEDIUM",
+          "completed": false,
+          "order": 1
+        },
+        {
+          "title": "Записать звуки шагов для 4 поверхностей",
+          "description": "Трава, бетон, металл, вода. Очистить в Audacity",
+          "dueDate": null,
+          "tags": [
+            "звук"
+          ],
+          "priority": "MEDIUM",
+          "completed": true,
+          "order": 2
+        },
+        {
+          "title": "Создать анимации бега, прыжка, приседания",
+          "description": "3 анимации по 30 кадров. Animator Controller",
+          "dueDate": null,
+          "tags": [
+            "анимации",
+            "код"
+          ],
+          "priority": "MEDIUM",
+          "completed": false,
+          "order": 3
+        },
+        {
+          "title": "Сгенерировать партиклы для эффектов",
+          "description": "Взрыв, дым, следы рывка, магический щит. VFX Graph",
+          "dueDate": null,
+          "tags": [
+            "арт",
+            "оптимизация"
+          ],
+          "priority": "LOW",
+          "completed": false,
+          "order": 4
+        },
+        {
+          "title": "Сделать UI-иконки для инвентаря",
+          "description": "16x16 и 32x32. Меч, зелье, ключ, монета",
+          "dueDate": null,
+          "tags": [
+            "арт"
+          ],
+          "priority": "LOW",
+          "completed": true,
+          "order": 5
+        }
+      ]
+    },
+    {
+      "title": "Программирование механик",
+      "order": 3,
+      "tasks": [
+        {
+          "title": "Реализовать систему инвентаря",
+          "description": "Слоты 4x4, стакинг до 99, drag&drop. JSON-сохранение",
+          "dueDate": null,
+          "tags": [
+            "код"
+          ],
+          "priority": "HIGH",
+          "completed": false,
+          "order": 0
+        },
+        {
+          "title": "Написать AI для патрулирования врагов",
+          "description": "State Machine: Idle → Patrol → Chase → Attack. Радиус 10 м",
+          "dueDate": null,
+          "tags": [
+            "код",
+            "дизайн"
+          ],
+          "priority": "HIGH",
+          "completed": false,
+          "order": 1
+        },
+        {
+          "title": "Сделать сохранение/загрузку",
+          "description": "Шифрование AES, сохранять позицию, инвентарь, прогресс",
+          "dueDate": null,
+          "tags": [
+            "код"
+          ],
+          "priority": "MEDIUM",
+          "completed": true,
+          "order": 2
+        },
+        {
+          "title": "Добавить систему квестов и диалогов",
+          "description": "Yarn Spinner, квесты «Убей 5 гоблинов», «Найди амулет»",
+          "dueDate": null,
+          "tags": [
+            "код",
+            "дизайн"
+          ],
+          "priority": "LOW",
+          "completed": false,
+          "order": 3
+        },
+        {
+          "title": "Настроить физику столкновений с триггерами",
+          "description": "Ловушки, зоны сохранения, порталы. OnTriggerEnter",
+          "dueDate": null,
+          "tags": [
+            "код",
+            "оптимизация"
+          ],
+          "priority": "LOW",
+          "completed": false,
+          "order": 4
+        }
+      ]
+    },
+    {
+      "title": "Тестирование и полировка",
+      "order": 4,
+      "tasks": [
+        {
+          "title": "Прогнать юнит-тесты для перемещения",
+          "description": "5 тестов: скорость, прыжок, рывок, столкновение, пропасть. 1 упал",
+          "dueDate": null,
+          "tags": [
+            "тесты",
+            "баг"
+          ],
+          "priority": "HIGH",
+          "completed": false,
+          "order": 0
+        },
+        {
+          "title": "Провести playtest с тремя друзьями",
+          "description": "В пятницу 19:00. Записать замечания по управлению, сложности",
+          "dueDate": "2026-04-24T00:00:00.000Z",
+          "tags": [
+            "тесты",
+            "менеджмент"
+          ],
+          "priority": "LOW",
+          "completed": false,
+          "order": 1
+        },
+        {
+          "title": "Исправить баг: падение сквозь пол на 3-м уровне",
+          "description": "Отсутствует коллайдер на тайле. Добавить MeshCollider",
+          "dueDate": null,
+          "tags": [
+            "баг",
+            "код"
+          ],
+          "priority": "CRITICAL",
+          "completed": true,
+          "order": 2
+        },
+        {
+          "title": "Оптимизировать отрисовку",
+          "description": "LOD для деревьев, батчинг, occlusion culling. FPS 45→72",
+          "dueDate": null,
+          "tags": [
+            "оптимизация",
+            "код"
+          ],
+          "priority": "LOW",
+          "completed": false,
+          "order": 3
+        },
+        {
+          "title": "Добавить туториал по управлению",
+          "description": "Всплывающие подсказки WASD, Space. Возможность пропустить",
+          "dueDate": null,
+          "tags": [
+            "код",
+            "дизайн"
+          ],
+          "priority": "LOW",
+          "completed": false,
+          "order": 4
+        },
+        {
+          "title": "Собрать билд под Windows x64",
+          "description": "IL2CPP, сжатие текстур, удалить дебаг-логи. Размер 1.2 ГБ",
+          "dueDate": null,
+          "tags": [
+            "devops"
+          ],
+          "priority": "MEDIUM",
+          "completed": false,
+          "order": 5
+        }
+      ]
+    }
+  ]
+}
