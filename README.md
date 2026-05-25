@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskFlow
 
-## Getting Started
+Мой pet-проект для портфолио — Kanban-доска в духе Trello / Jira Lite.  
+Акцент на **UI и клиентскую логику** (React, DnD, фильтры, онбординг).  
+Серверная часть (GraphQL + Prisma) — шаг к fullstack, но не главная витрина.
 
-First, run the development server:
+- Создание досок и задач
+- Drag-and-drop карточек и колонок
+- Фильтрация по тегам с автодополнением
+- Онбординг на демо-данных
+- Тёмная тема, экспорт в JSON
+
+## Скриншот
+
+Демо-доска «Разработка игры»: сайдбар, колонки, карточки с приоритетами, тегами и поиском по тегам.
+
+![Kanban-доска TaskFlow — демо «Разработка игры»](./screenshots/board.jpg)
+
+## Что внутри (фронт)
+
+- **React 18 + Next.js 14 (App Router)** — client components для интерактива
+- **Apollo Client** — запросы, мутации, нормализация кэша
+- **@dnd-kit** — drag-and-drop колонок и задач, `DragOverlay`
+- **react-hook-form + Zod** — модалки с валидацией
+- **driver.js** — тур по интерфейсу
+- **Tailwind CSS + Lucide** — стили и иконки
+- Тёмная тема, `localStorage` для раскрытия колонок, экспорт доски в JSON
+
+> **Главный файл для code review** → `app/board/[id]/page.tsx` (Kanban, DnD, фильтры, контекстные меню)
+
+## Бэкенд (компактный, но настоящий)
+
+- GraphQL-эндпоинт (`/api/graphql`) через `graphql-yoga`
+- Prisma + SQLite — чтобы UI работал с реальным API, а не с моками
+
+Схема: `Board → Column → Task`. CRUD для всех сущностей, поддержка `order` и `columnId` для DnD.
+
+## Установка и запуск
 
 ```bash
+git clone <url>
+cd taskflow
+npm install
+echo DATABASE_URL="file:./dev.db" > .env
+npx prisma migrate deploy
+npx prisma generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Открыть [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Демо и обучение
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- При первом запуске (нет досок) — модалка с выбором: пустая доска или демо «Разработка игры».
+- Кнопка **«Обучение»** в сайдбаре создаёт/открывает демо и запускает тур по UI.
+- Все демо-данные — живые записи в БД, их можно менять и удалять.
 
-## Learn More
+## Структура проекта (ключевые файлы)
 
-To learn more about Next.js, take a look at the following resources:
+```text
+taskflow/
+├── app/
+│   ├── board/[id]/page.tsx      # ★ Kanban, DnD, фильтры
+│   ├── page.tsx                 # Список досок, first-run
+│   ├── layout.tsx               # Сайдбар + shell
+│   ├── providers.tsx            # Apollo Provider
+│   └── api/graphql/route.ts     # GraphQL endpoint
+├── components/                  # Модалки, Sidebar
+├── lib/demoBoard.ts             # Типы демо-данных
+├── prisma/
+│   └── schema.prisma            # Схема БД
+├── screenshots/                 # Скриншоты для README
+└── demo-board.json
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Как смотреть проект
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**UI / фронт** → `app/board/[id]/page.tsx` → `components/Sidebar.tsx` → `components/CreateTaskModal.tsx`
 
-## Deploy on Vercel
+**Fullstack** → `app/api/graphql/route.ts` → `prisma/schema.prisma`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Без кода: запустить → демо-доска → тур → перетащить задачу между колонками.
